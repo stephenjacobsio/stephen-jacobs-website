@@ -10,8 +10,7 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'TypeScript', 'WebSockets', 'OpenAI API'],
     category: 'Web Development',
     featured: true,
-    githubUrl: 'https://github.com/username/echoscribe',
-    demoUrl: 'https://echoscribe-demo.com',
+    githubUrl: 'https://github.com/stephenjacobsio/echo-scribe',
     imageUrl: '',
   },
   {
@@ -23,8 +22,7 @@ export const projects: Project[] = [
     technologies: ['Python', 'Flask', 'React', 'Scikit-learn', 'PostgreSQL'],
     category: 'Machine Learning',
     featured: true,
-    githubUrl: 'https://github.com/username/grapevine-news',
-    demoUrl: 'https://grapevine-demo.com',
+    githubUrl: 'https://github.com/stephenjacobsio/grapevine-news',
     imageUrl: '',
   },
   {
@@ -36,7 +34,6 @@ export const projects: Project[] = [
     technologies: ['Jenkins', 'GitHub Actions', 'Terraform', 'Docker'],
     category: 'DevOps',
     featured: false,
-    githubUrl: 'https://github.com/username/devops-pipeline-optimizer',
     imageUrl: '',
   },
 ];

@@ -39,7 +39,7 @@ const Header: React.FC = () => {
 
   return (
     <header className="w-full bg-gray-900 text-gray-100 border-b border-gray-800 shadow-md sticky top-0 z-50">
-      <nav className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap gap-4 items-center justify-between">
         <Link href="/" className="font-mono text-lg flex items-center space-x-2 group transition-all duration-300">
           <span className="text-cyan-400">~</span>
           <span className="text-blue-500">&gt;</span>
@@ -47,17 +47,17 @@ const Header: React.FC = () => {
           <span className="text-gray-100">Jacobs</span>
         </Link>
 
-        <div className="flex items-center space-x-8">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-8">
           {menuItems.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
               className={`font-mono flex items-center space-x-2 transition-all duration-300 ${
-                pathname === href
+                pathname.replace(/\/$/, "") === href
                   ? "text-cyan-400"
                   : "text-gray-400 hover:text-cyan-400"
               }`}
-              aria-current={pathname === href ? "page" : undefined}
+              aria-current={pathname.replace(/\/$/, "") === href ? "page" : undefined}
             >
               <Icon size={18} />
               <span>{label}</span>

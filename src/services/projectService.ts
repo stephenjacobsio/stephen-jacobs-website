@@ -1,18 +1,18 @@
-import { fetchApi } from "./apiClient";
+import { projects as localData } from "@/data/projects";
 import type { Project } from "@/types";
 
 /**
- * Fetches all projects.
+ * Returns all projects.
  */
 export const getProjects = async (): Promise<Project[]> => {
-  return fetchApi<Project[]>('/projects');
+  return [...localData];
 };
 
 /**
- * Fetches featured projects with an optional limit.
+ * Returns featured projects with an optional limit.
  */
 export const getFeaturedProjects = async (limit?: number): Promise<Project[]> => {
-  const projects = await fetchApi<Project[]>('/projects');
+  const projects = [...localData];
   const featured = projects.filter(project => project.featured);
   return limit ? featured.slice(0, limit) : featured;
 };
@@ -21,7 +21,7 @@ export const getFeaturedProjects = async (limit?: number): Promise<Project[]> =>
  * Filters projects by category.
  */
 export const filterProjectsByCategory = async (category: string): Promise<Project[]> => {
-  const projects = await fetchApi<Project[]>('/projects');
+  const projects = [...localData];
   return category === "All" ? projects : projects.filter(p => p.category === category);
 };
 
@@ -29,7 +29,7 @@ export const filterProjectsByCategory = async (category: string): Promise<Projec
  * Filters projects by a specific technology.
  */
 export const filterProjectsByTech = async (tech: string): Promise<Project[]> => {
-  const projects = await fetchApi<Project[]>('/projects');
+  const projects = [...localData];
   return projects.filter(project =>
     project.technologies.some(t => t.toLowerCase() === tech.toLowerCase())
   );
@@ -39,7 +39,7 @@ export const filterProjectsByTech = async (tech: string): Promise<Project[]> => 
  * Finds a project by its unique ID.
  */
 export const getProjectById = async (id: string): Promise<Project | undefined> => {
-  const projects = await fetchApi<Project[]>('/projects');
+  const projects = [...localData];
   return projects.find(project => project.id === id);
 };
 
@@ -50,7 +50,7 @@ export const getRelatedProjects = async (
   currentProject: Project,
   limit = 2
 ): Promise<Project[]> => {
-  const allProjects = await fetchApi<Project[]>('/projects');
+  const allProjects = [...localData];
   return allProjects
     .filter(project => project.id !== currentProject.id)
     .map(project => ({

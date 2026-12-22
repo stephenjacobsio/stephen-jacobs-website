@@ -37,8 +37,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   featuredPosts,
 }) => {
   const socialLinks = [
-    { icon: Github, label: "gh/stephen", href: "https://github.com/stephenjacobs" },
-    { icon: Linkedin, label: "in/stephen", href: "https://linkedin.com/in/stephenjacobs" },
+    { icon: Github, label: "gh/stephen", href: "https://github.com/stephenjacobsio" },
+    { icon: Linkedin, label: "in/stephen", href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/" },
     { icon: Mail, label: "contact@stephenjacobs.io", href: "mailto:contact@stephenjacobs.io" },
   ];
 

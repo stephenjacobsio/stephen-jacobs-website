@@ -8,8 +8,8 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   
   const socialLinks = [
-    { icon: Github, label: "GitHub", href: "https://github.com/stephenjacobs" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/stephenjacobs" },
+    { icon: Github, label: "GitHub", href: "https://github.com/stephenjacobsio" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/" },
     { icon: Mail, label: "Email", href: "mailto:contact@stephenjacobs.io" },
   ];
 

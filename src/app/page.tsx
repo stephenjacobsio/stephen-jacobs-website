@@ -7,9 +7,6 @@ import HeroSection from "@/components/sections/Hero";
 import PageTransition from "@/components/ui/PageTransition";
 import clsx from "clsx";
 
-// Add static generation with revalidation
-export const revalidate = 3600; // Revalidate at most once per hour
-
 export default async function Home() {
   const [featuredPosts, featuredProjects, technologies] = await Promise.all([
     getFeaturedPosts(2),

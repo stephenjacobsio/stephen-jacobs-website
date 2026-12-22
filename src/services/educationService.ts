@@ -1,9 +1,9 @@
-import { fetchApi } from "./apiClient";
+import { education as localData } from "@/data/education";
 import type { Education } from "@/types";
 
 /**
- * Fetches all education entries.
+ * Returns all education entries.
  */
 export const getEducation = async (): Promise<Education[]> => {
-  return fetchApi<Education[]>('/education');
+  return [...localData];
 };

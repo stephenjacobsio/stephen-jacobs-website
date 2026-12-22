@@ -31,12 +31,12 @@ export default function ContactPage() {
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/stephenjacobs",
+      href: "https://github.com/stephenjacobsio",
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com/in/stephenjacobs",
+      href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/",
     },
   ];
 

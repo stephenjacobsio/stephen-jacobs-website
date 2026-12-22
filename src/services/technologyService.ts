@@ -1,9 +1,9 @@
-import { fetchApi } from "./apiClient";
+import { technologies as localData } from "@/data/technologies";
 import type { Technology } from "@/types";
 
 /**
- * Fetches all technologies.
+ * Returns all technologies.
  */
 export const getTechnologies = async (): Promise<Technology[]> => {
-  return fetchApi<Technology[]>('/technologies');
+  return [...localData];
 };
