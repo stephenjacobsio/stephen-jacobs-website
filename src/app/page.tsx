@@ -1,17 +1,12 @@
-import Link from "next/link";
-import { Code, Terminal } from "lucide-react";
 import { getFeaturedPosts, getFeaturedProjects } from "@/utils";
-import { getTechnologies } from "@/services/technologyService";
 import Header from "@/components/layout/Header";
 import HeroSection from "@/components/sections/Hero";
 import PageTransition from "@/components/ui/PageTransition";
-import clsx from "clsx";
 
 export default async function Home() {
-  const [featuredPosts, featuredProjects, technologies] = await Promise.all([
+  const [featuredPosts, featuredProjects] = await Promise.all([
     getFeaturedPosts(2),
     getFeaturedProjects(2),
-    getTechnologies(),
   ]);
 
   return (
@@ -23,9 +18,6 @@ export default async function Home() {
         {/* Hero Section */}
         <PageTransition>
           <HeroSection
-            title="Welcome to Stephen Jacobs' Portfolio"
-            subtitle="Full-stack developer passionate about building elegant solutions."
-            technologies={technologies}
             featuredPosts={featuredPosts}
             featuredProjects={featuredProjects}
           />
