@@ -1,5 +1,6 @@
 "use client";
 
+import { contact } from "@/data/contact";
 import React from "react";
 import Link from "next/link";
 import { Github, Linkedin, Mail, Heart } from "lucide-react";
@@ -8,9 +9,9 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   
   const socialLinks = [
-    { icon: Github, label: "GitHub", href: "https://github.com/stephenjacobsio" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/" },
-    { icon: Mail, label: "Email", href: "mailto:contact@stephenjacobs.io" },
+    { icon: Github, label: "GitHub", href: contact.github },
+    { icon: Linkedin, label: "LinkedIn", href: contact.linkedin },
+    { icon: Mail, label: "Email", href: `mailto:${contact.email}` },
   ];
 
   const navLinks = [
@@ -38,16 +39,16 @@ const Footer: React.FC = () => {
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((link) => (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={link.href.startsWith("https://") ? "_blank" : undefined}
+                  rel={link.href.startsWith("https://") ? "noopener noreferrer" : undefined}
                   aria-label={link.label}
                   className="p-2 rounded-full text-gray-600 hover:text-cyan-500 dark:text-gray-400 dark:hover:text-cyan-400 transition-colors"
                 >
                   <link.icon size={20} />
-                </Link>
+                </a>
               ))}
             </div>
           </div>
