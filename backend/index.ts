@@ -53,8 +53,7 @@ const swaggerOptions = {
       description: "API documentation for Stephen Jacobs' portfolio website",
       contact: {
         name: "Stephen Jacobs",
-        email: "contact@sjacobs.io",
-        url: "https://stephenjacobs.io",
+        email: "stephenjay1187@gmail.com",
       },
     },
     servers: [

@@ -1,6 +1,18 @@
-import { Project, Technology } from '@/types';
+import type { Project } from '@/types';
 
 export const projects: Project[] = [
+  {
+    id: 'project-cafelatte',
+    title: 'CafeLatte',
+    description: 'A .NET 9 coffee shop management API and a hands-on starting point for learning programming fundamentals.',
+    longDescription:
+      'A coffee shop management API built with C#, ASP.NET Core, EF Core and SQLite. CafeLatte explores Clean Architecture, SOLID, dependency injection, validation and testing while providing a practical foundation for revisiting data structures and algorithms.',
+    technologies: ['C#', '.NET 9', 'ASP.NET Core', 'EF Core', 'SQLite', 'xUnit'],
+    category: 'Backend Development',
+    featured: true,
+    githubUrl: 'https://github.com/stephenjacobsio/CafeLatte',
+    imageUrl: '',
+  },
   {
     id: 'project-2',
     title: 'Grapevine News',

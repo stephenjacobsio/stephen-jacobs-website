@@ -8,7 +8,6 @@ export const metadata: Metadata = {
     default: 'Stephen Jacobs | Full-stack Developer',
   },
   description: 'Personal portfolio and blog of Stephen Jacobs, a full-stack developer passionate about building elegant solutions.',
-  metadataBase: new URL('https://stephenjacobs.io'),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
