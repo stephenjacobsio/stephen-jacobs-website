@@ -18,8 +18,8 @@ variable "subnet_ids" {
 }
 
 variable "domain_name" {
-  default     = "stephenjacobs.io"
-  description = "Primary domain name"
+  type        = string
+  description = "Primary domain name (must be provided explicitly)"
 }
 
 variable "certificate_arn" {

@@ -9,7 +9,7 @@ interface TerminalWindowProps {
 
 const TerminalWindow: React.FC<TerminalWindowProps> = ({
   children,
-  title = "stephenjacobs.io",
+  title = "Stephen Jacobs",
   path = "~/stephen",
   className = "",
 }) => {
