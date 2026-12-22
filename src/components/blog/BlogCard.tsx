@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { formatDate } from "@/utils";
+import { formatDate } from "@/services/utils";
 import type {BlogPost} from "@/types";
 
 interface BlogCardProps {
@@ -13,7 +13,7 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, minimal = false }) => {
-  const { slug, title, date, excerpt, readingTime, tags, coverImage } = post;
+  const { slug, title, date, excerpt, readTime, tags, coverImage } = post;
 
   return (
     <Link href={`/blog/${slug}`} className="block group">
@@ -38,10 +38,10 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, minimal = false }) => {
               <Calendar size={14} className="mr-1" />
               {formatDate(date)}
             </span>
-            {readingTime && (
+            {readTime && (
               <span className="flex items-center">
                 <Clock size={14} className="mr-1" />
-                {readingTime}
+                {readTime}
               </span>
             )}
           </CardDescription>
@@ -61,10 +61,6 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, minimal = false }) => {
               key={tag} 
               variant="primary" 
               className="text-xs"
-              onClick={(e) => {
-                e.preventDefault();
-                // Handle tag click if needed
-              }}
             >
               {tag}
             </Badge>

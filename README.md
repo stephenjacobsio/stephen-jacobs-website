@@ -1,131 +1,48 @@
-# Personal Portfolio
+# Stephen Jacobs — portfolio
 
-A modern, terminal-themed portfolio website built with Next.js and TailwindCSS. The site features a responsive design inspired by oh-my-zsh with the powerlevel10k theme, combining terminal aesthetics with clean typography and smooth interactions.
+A terminal-themed portfolio built with Next.js, TypeScript and Tailwind CSS. It exports as a static website: no Express API, Postgres, Kubernetes cluster, cloud credentials or runtime server are needed.
 
-## Features
+## Run locally
 
-- Terminal-inspired design with modern web aesthetics
-- Responsive layout adapting to all screen sizes
-- Dynamic content sections for projects and blog posts
-- Dark mode by default
-- AWS S3 static hosting with CloudFront CDN
-- Automated deployments via GitHub Actions
+Use Node.js 22 or later.
 
-## Technologies
-
-- Next.js 14
-- TypeScript
-- TailwindCSS
-- Lucide Icons
-- AWS (S3, CloudFront, Route53)
-- GitHub Actions
-
-## Installation
-
-Clone the repository:
-```bash
-git clone https://github.com/yourusername/portfolio.git
-cd portfolio
-```
-
-Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
-
-Start the development server:
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-The site will be available at `http://localhost:3000`
+Open http://localhost:3000.
 
-## Building for Production
+## Write a blog post
 
-```bash
+Add a UTF-8 Markdown file in `content/posts/`. Its filename becomes its URL slug, for example `hello-world.md` becomes `/blog/hello-world/`. Use this frontmatter:
+
+```markdown
+---
+title: "Hello world"
+date: "2026-12-21"
+excerpt: "A short description of the post."
+category: "Development"
+tags: ["TypeScript", "Next.js"]
+featured: false
+---
+
+Write your post here using Markdown.
+```
+
+The date should be quoted in YYYY-MM-DD format. Posts are loaded, sorted, and rendered during the Next.js build. The three existing post summaries were migrated without inventing full articles; replace the "Full article coming soon" text when writing them.
+
+Projects, technologies, education, work history and certifications are ordinary TypeScript data in `src/data/`.
+
+## Build and deploy
+
+```sh
+npm run typecheck
 npm run build
-# or
-yarn build
 ```
 
-## Deployment
+The build writes the complete static site to `out/`, including individual blog-post pages. Preview it locally with a static server (e.g. `npx serve out`), or publish `out/` to any static host. For Netlify, the build command is `npm run build` and publish directory is `out`. A new post or content change simply needs a rebuild.
 
-The project uses GitHub Actions to automatically deploy to AWS S3. To set up deployment:
+GitHub Actions checks the TypeScript and static export on pushes to main and pull requests. It does not deploy or provision infrastructure.
 
-1. Create an S3 bucket named `stephenjacobs.io`
-2. Configure the bucket for static website hosting
-3. Set up CloudFront distribution
-4. Configure Route53 records
-5. Add required GitHub secrets:
-   - AWS_ACCESS_KEY_ID
-   - AWS_SECRET_ACCESS_KEY
-   - CLOUDFRONT_DISTRIBUTION_ID
-
-Pushing to the main branch will trigger automatic deployment.
-
-## Project Structure
-
-```
-stephen-jacobs-website/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-├── src/
-│   ├── app/
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/
-│   │   ├── Header.tsx
-│   │   └── HeroSection/
-│   │       ├── index.tsx
-│   │       ├── ProjectCard.tsx
-│   │       ├── BlogPost.tsx
-│   │       ├── SkillTag.tsx
-│   │       └── SocialLink.tsx
-│   ├── data/
-│   │   ├── projects.ts
-│   │   ├── posts.ts
-│   │   └── skills.ts
-│   └── types/
-│       └── index.ts
-└── [configuration files]
-```
-
-## Configuration
-
-### Tailwind CSS
-
-The project uses a custom Tailwind configuration with:
-- Custom color schemes
-- Fira Code font integration
-- Custom utilities for terminal-like styling
-
-### Environment Variables
-
-Create a `.env.local` file with:
-```env
-NEXT_PUBLIC_SITE_URL=https://stephenjacobs.io
-```
-
-## Content Management
-
-Content is managed through TypeScript files in the `src/data` directory:
-- `projects.ts`: Featured projects
-- `posts.ts`: Blog posts
-- `skills.ts`: Technical skills
-
-## Customization
-
-### Colors and Theme
-The color scheme and theme settings can be modified in `tailwind.config.js`. The default theme uses a dark color palette with cyan accents.
-
-### Layout
-The site layout is component-based. Main components can be found in `src/components/` and can be modified independently.
-
-### Content
-Update the content files in `src/data/` to change the displayed information. The TypeScript types ensure content structure remains consistent.
+The old `backend/`, `k8s/`, `terraform/` and Docker files are retained for reference, but are no longer used to build or host the portfolio. This change does **not** destroy or modify existing cloud resources. Review them separately before removing any paid infrastructure.

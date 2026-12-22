@@ -1,9 +1,9 @@
-import { fetchApi } from "./apiClient";
+import { workExperience as localData } from "@/data/work-experience";
 import type { WorkExperience } from "@/types";
 
 /**
- * Fetches all work experience entries.
+ * Returns all work experience entries.
  */
 export const getWorkExperience = async (): Promise<WorkExperience[]> => {
-  return fetchApi<WorkExperience[]>('/work-experience');
+  return [...localData];
 };

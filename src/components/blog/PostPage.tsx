@@ -1,4 +1,5 @@
 import React from "react";
+import Markdown from "react-markdown";
 import { Calendar } from "lucide-react";
 import type { BlogPost } from "@/types";
 
@@ -27,7 +28,7 @@ const PostPage: React.FC<PostPageProps> = ({ post }) => {
       </header>
 
       {/* Content */}
-      <div className="prose dark:prose-invert">{post.content}</div>
+      <div className="prose dark:prose-invert"><Markdown>{post.content || post.excerpt}</Markdown></div>
 
       {/* Tags */}
       <footer className="mt-8">

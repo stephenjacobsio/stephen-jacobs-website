@@ -2,7 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import * as LucideIcons from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
+
+const icons = { Github, ExternalLink };
+type IconName = keyof typeof icons;
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
@@ -37,8 +40,8 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   href?: string;
-  leftIconName?: string;
-  rightIconName?: string;
+  leftIconName?: IconName;
+  rightIconName?: IconName;
   isLoading?: boolean;
   isExternal?: boolean;
 }
@@ -60,28 +63,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const Comp = href ? Link : "button";
-    const linkProps = href
-      ? {
-          href,
-          ...(isExternal && {
-            target: "_blank",
-            rel: "noopener noreferrer",
-          }),
-        }
-      : {};
-
-    // Dynamically get the icon components if icon names are provided
-    const LeftIcon = leftIconName ? LucideIcons[leftIconName as keyof typeof LucideIcons] : null;
-    const RightIcon = rightIconName ? LucideIcons[rightIconName as keyof typeof LucideIcons] : null;
-
-    return (
-      <Comp
-        className={buttonVariants({ variant, size, fullWidth, className })}
-        ref={ref as any}
-        {...linkProps}
-        {...props}
-      >
+    const LeftIcon = leftIconName ? icons[leftIconName] : null;
+    const RightIcon = rightIconName ? icons[rightIconName] : null;
+    const classes = buttonVariants({ variant, size, fullWidth, className });
+    const content = (
+      <>
         {isLoading ? (
           <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-white" />
         ) : LeftIcon ? (
@@ -91,8 +77,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {RightIcon && !isLoading && (
           <RightIcon className="ml-2 h-4 w-4" aria-hidden="true" />
         )}
-      </Comp>
+      </>
     );
+
+    if (href) {
+      return (
+        <Link href={href} className={classes}
+          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {content}
+        </Link>
+      );
+    }
+
+    return <button ref={ref} className={classes} {...props}>{content}</button>;
   }
 );
 

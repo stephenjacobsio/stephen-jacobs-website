@@ -1,27 +1,27 @@
-import { fetchApi } from "./apiClient";
+import { certifications as localData } from "@/data/certifications";
 
 import {Certification} from "@/types/certification";
 
 /**
- * Fetches all certifications.
+ * Returns all certifications.
  */
 export const getCertifications = async (): Promise<Certification[]> => {
-    return fetchApi<Certification[]>('/certifications');
+    return [...localData];
 };
 
 /**
- * Fetches a certification by its ID.
+ * Returns a certification by its ID.
  */
 export const getCertificationById = async (id: string): Promise<Certification | undefined> => {
-    const certifications = await fetchApi<Certification[]>('/certifications');
+    const certifications = [...localData];
     return certifications.find(certification => certification.id === id);
 };
 
 /**
- * Fetches featured certifications with an optional limit.
+ * Returns featured certifications with an optional limit.
  */
 export const getFeaturedCertifications = async (limit?: number): Promise<Certification[]> => {
-    const certifications = await fetchApi<Certification[]>('/certifications');
+    const certifications = [...localData];
     const featured = certifications.filter(certification => certification.featured);
     return limit ? featured.slice(0, limit) : featured;
 };

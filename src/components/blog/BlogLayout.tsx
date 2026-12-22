@@ -30,12 +30,11 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
           <ul className="space-y-2">
             {categories.map((category) => (
               <li key={category}>
-                <Link
-                  href={`/blog/category/${category.toLowerCase()}`}
+                <span
                   className="block px-2 py-1 rounded transition-all text-gray-600 hover:text-cyan-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-cyan-400 dark:hover:bg-gray-700/50"
                 >
                   {category}
-                </Link>
+                </span>
               </li>
             ))}
           </ul>
@@ -50,14 +49,13 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
           </h2>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <Link
+              <span
                 key={tag}
-                href={`/blog/tag/${tag.toLowerCase()}`}
                 className="flex items-center px-3 py-1 rounded-lg text-sm transition-all bg-gray-100 text-gray-600 hover:bg-cyan-100 hover:text-cyan-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-cyan-400"
               >
                 <Tag size={14} className="mr-1 text-gray-500 dark:text-gray-400" />
                 {tag}
-              </Link>
+              </span>
             ))}
           </div>
         </section>

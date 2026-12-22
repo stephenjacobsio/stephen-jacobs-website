@@ -3,7 +3,7 @@ import {
   Terminal,
   Briefcase,
   GraduationCap,
-  Download,
+  Mail,
   Award,
   Code,
 } from "lucide-react";
@@ -38,11 +38,11 @@ const AboutPage = async () => {
           </p>
           <div>
             <a
-              href="/Stephen_Jacobs_Resume_2024.pdf"
+              href="/contact/"
               className="inline-flex items-center px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-medium transition duration-200 shadow-md"
             >
-              <Download size={20} className="mr-2" />
-              Download Resume
+              <Mail size={20} className="mr-2" />
+              Request Resume
             </a>
           </div>
         </section>

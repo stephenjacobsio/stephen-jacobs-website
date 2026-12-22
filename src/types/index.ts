@@ -29,7 +29,7 @@ export interface BlogPost {
 }
 
 export interface Technology {
-    id: string;
+  id?: string;
   name: string;
   category: string;
   relatedProjects?: string[];
@@ -48,10 +48,11 @@ export interface SocialLink {
 }
 
 export interface Education {
-    id: string;
+  id?: string;
   degree: string;
   school: string;
   period: string;
   location?: string;
   honors?: string[];
 }
+export type { WorkExperience } from "./workExperience";
