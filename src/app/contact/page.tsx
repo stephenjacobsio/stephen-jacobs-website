@@ -1,3 +1,4 @@
+import { contact } from "@/data/contact";
 import React from "react";
 import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 import PageLayout from "@/components/layout/PageLayout";
@@ -11,8 +12,8 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: "Email",
-      content: "contact@stephenjacobs.io",
-      href: "mailto:contact@stephenjacobs.io",
+      content: contact.email,
+      href: `mailto:${contact.email}`,
     },
     {
       icon: Phone,
@@ -23,7 +24,7 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: "Location",
-      content: "Valencia, California",
+      content: "Stevenson Ranch, California",
     },
   ];
 
@@ -31,12 +32,12 @@ export default function ContactPage() {
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/stephenjacobsio",
+      href: contact.github,
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/",
+      href: contact.linkedin,
     },
   ];
 
@@ -75,7 +76,7 @@ export default function ContactPage() {
                 {href ? (
                   <a
                     href={href}
-                    className="text-gray-600 dark:text-gray-300 hover:text-cyan-400 transition-colors"
+                    className="break-all text-gray-600 dark:text-gray-300 hover:text-cyan-400 transition-colors"
                   >
                     {content}
                   </a>

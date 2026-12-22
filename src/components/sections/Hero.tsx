@@ -1,5 +1,5 @@
+import { contact } from "@/data/contact";
 import React, { Suspense } from "react";
-import Link from "next/link";
 import { Terminal, Github, Linkedin, Mail } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Project, BlogPost } from "@/types";
@@ -29,9 +29,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   featuredPosts,
 }) => {
   const socialLinks = [
-    { icon: Github, label: "gh/stephen", href: "https://github.com/stephenjacobsio" },
-    { icon: Linkedin, label: "in/stephen", href: "https://www.linkedin.com/in/stephen-lloyd-jacobs/" },
-    { icon: Mail, label: "contact@stephenjacobs.io", href: "mailto:contact@stephenjacobs.io" },
+    { icon: Github, label: "GitHub", href: contact.github },
+    { icon: Linkedin, label: "LinkedIn", href: contact.linkedin },
+    { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
   ];
 
   return (
@@ -53,16 +53,16 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Social Links */}
           <div className="flex flex-wrap gap-4">
             {socialLinks.map((link) => (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={link.href.startsWith("https://") ? "_blank" : undefined}
+                rel={link.href.startsWith("https://") ? "noopener noreferrer" : undefined}
                 className="flex items-center space-x-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/30 transition-all duration-300 border border-gray-200 dark:border-gray-700"
               >
                 <link.icon size={16} className="text-cyan-600 dark:text-cyan-400" />
                 <span className="text-sm">{link.label}</span>
-              </Link>
+              </a>
             ))}
           </div>
 
