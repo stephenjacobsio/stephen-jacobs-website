@@ -31,12 +31,29 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_TEAM: stephen-jacobs
+          NETLIFY_SITE_NAME: stephen-jacobs-website
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "$NETLIFY_AUTH_TOKEN" || -z "$NETLIFY_SITE_ID" ]]; then
-            echo "::error::Configure NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID in repository Actions secrets before deploying."
+          if [[ -z "$NETLIFY_AUTH_TOKEN" ]]; then
+            echo "::error::Configure NETLIFY_AUTH_TOKEN in repository Actions secrets before deploying."
             exit 1
+          fi
+
+          # First run: create the named site only if it is not already in this team.
+          if [[ -z "$NETLIFY_SITE_ID" ]]; then
+            sites=$(curl --fail --silent --show-error \
+              -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+              "https://api.netlify.com/api/v1/$NETLIFY_TEAM/sites?name=$NETLIFY_SITE_NAME")
+            NETLIFY_SITE_ID=$(jq -r --arg name "$NETLIFY_SITE_NAME" '.[] | select(.name == $name) | .id' <<< "$sites")
+            if [[ -z "$NETLIFY_SITE_ID" ]]; then
+              NETLIFY_SITE_ID=$(curl --fail --silent --show-error \
+                -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+                -H "Content-Type: application/json" \
+                --data "$(jq -cn --arg name "$NETLIFY_SITE_NAME" '{name: $name, force_ssl: true}')" \
+                "https://api.netlify.com/api/v1/$NETLIFY_TEAM/sites" | jq -er '.id')
+            fi
           fi
 
           cd out
