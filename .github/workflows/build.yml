@@ -1,12 +1,17 @@
-name: Build static portfolio
+name: Build and deploy portfolio
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,3 +25,60 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+
+      - name: Deploy to Netlify
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_TEAM: stephen-jacobs
+          NETLIFY_SITE_NAME: stephen-jacobs-website
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$NETLIFY_AUTH_TOKEN" ]]; then
+            echo "::error::Configure NETLIFY_AUTH_TOKEN in repository Actions secrets before deploying."
+            exit 1
+          fi
+
+          # First run: create the named site only if it is not already in this team.
+          if [[ -z "$NETLIFY_SITE_ID" ]]; then
+            sites=$(curl --fail --silent --show-error \
+              -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+              "https://api.netlify.com/api/v1/$NETLIFY_TEAM/sites?name=$NETLIFY_SITE_NAME")
+            NETLIFY_SITE_ID=$(jq -r --arg name "$NETLIFY_SITE_NAME" '.[] | select(.name == $name) | .id' <<< "$sites")
+            if [[ -z "$NETLIFY_SITE_ID" ]]; then
+              NETLIFY_SITE_ID=$(curl --fail --silent --show-error \
+                -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+                -H "Content-Type: application/json" \
+                --data "$(jq -cn --arg name "$NETLIFY_SITE_NAME" '{name: $name, force_ssl: true}')" \
+                "https://api.netlify.com/api/v1/$NETLIFY_TEAM/sites" | jq -er '.id')
+            fi
+          fi
+
+          cd out
+          zip -qr "$RUNNER_TEMP/portfolio.zip" .
+          deploy_id=$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            -H "Content-Type: application/zip" \
+            --data-binary "@$RUNNER_TEMP/portfolio.zip" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys" | jq -er '.id')
+          for attempt in {1..60}; do
+            deploy=$(curl --fail --silent --show-error \
+              -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+              "https://api.netlify.com/api/v1/deploys/$deploy_id")
+            state=$(jq -er '.state' <<< "$deploy")
+            case "$state" in
+              ready)
+                echo "Published: $(jq -r '.ssl_url // .url' <<< "$deploy")" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+                ;;
+              error)
+                echo "::error::Netlify deployment failed."
+                exit 1
+                ;;
+            esac
+            sleep 5
+          done
+          echo "::error::Netlify deployment did not become ready within five minutes."
+          exit 1

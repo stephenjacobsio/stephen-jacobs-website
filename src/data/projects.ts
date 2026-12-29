@@ -16,13 +16,37 @@ export const projects: Project[] = [
   {
     id: 'project-2',
     title: 'Grapevine News',
-    description: 'A personalized news aggregator that uses machine learning to curate content based on user preferences.',
+    description: 'A lightweight news reader that brings headlines, personalized feeds, and local weather into one interface.',
     longDescription:
-      'Grapevine News is a next-generation news aggregator. It uses machine learning algorithms to analyze reading habits and provide a curated feed tailored to the user. The platform features a clean UI, offline reading support, and integration with popular social media platforms.',
-    technologies: ['Python', 'Flask', 'React', 'Scikit-learn', 'PostgreSQL'],
-    category: 'Machine Learning',
+      'A Google News-inspired reader built with React, Vite, and Express. It aggregates publisher RSS feeds, supports topic and publisher filters, bookmarks and reading history, and displays a seven-day weather forecast.',
+    technologies: ['React', 'Vite', 'Node.js', 'Express', 'RSS', 'Open-Meteo'],
+    category: 'Full-Stack Development',
     featured: true,
     githubUrl: 'https://github.com/stephenjacobsio/grapevine-news',
+    imageUrl: '',
+  },
+  {
+    id: 'project-task-tie',
+    title: 'Task Tie',
+    description: 'A self-hosted task manager for organizing projects, daily tasks, and recurring schedules.',
+    longDescription:
+      'A task management app built with ASP.NET Core and React. Features include projects, priorities, tags, a calendar with recurring tasks, account authentication, and light and dark themes.',
+    technologies: ['C#', '.NET 10', 'ASP.NET Core', 'React', 'PostgreSQL', 'Docker Compose'],
+    category: 'Full-Stack Development',
+    featured: true,
+    githubUrl: 'https://github.com/stephenjacobsio/task-tie',
+    imageUrl: '',
+  },
+  {
+    id: 'project-endpoint',
+    title: 'Endpoint',
+    description: 'A self-hosted developer workspace for testing REST APIs and connecting to MCP servers.',
+    longDescription:
+      'An API client with request collections, environments, response inspection, an interval-based request runner, and MCP tool discovery and invocation. Built with .NET, React, TypeScript, and PostgreSQL for local Docker deployment.',
+    technologies: ['C#', '.NET 10', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
+    category: 'Developer Tools',
+    featured: true,
+    githubUrl: 'https://github.com/stephenjacobsio/endpoint',
     imageUrl: '',
   },
   {
