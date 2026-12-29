@@ -47,6 +47,6 @@ GitHub Actions type-checks and builds every pull request. A successful build on 
 
 ### One-time Netlify setup
 
-Create or select an existing Netlify project on the Free plan, without enabling Netlify's separate Git-triggered builds. In GitHub, open **Settings → Secrets and variables → Actions** and set the repository secrets `NETLIFY_AUTH_TOKEN` (a Netlify personal access token) and `NETLIFY_SITE_ID` (the Netlify project ID). Never commit credentials. Once configured, merging a PR into `main` deploys automatically.
+In GitHub, open **Settings → Secrets and variables → Actions** and set `NETLIFY_AUTH_TOKEN` to a Netlify personal access token. Never commit credentials. On the first successful main build, the workflow creates the named portfolio site in the configured Netlify team if it does not exist, then publishes it. Subsequent builds reuse that site. For an existing site, optionally set `NETLIFY_SITE_ID` to its project ID instead. Keep Netlify's separate Git-triggered builds disabled. Renew the token before it expires.
 
 The old `backend/`, `k8s/`, `terraform/` and Docker files are retained for reference, but are no longer used to build or host the portfolio. This change does **not** destroy or modify existing cloud resources. Review them separately before removing any paid infrastructure.
