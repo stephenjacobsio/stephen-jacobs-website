@@ -46,7 +46,7 @@ export const projects: Project[] = [
     technologies: ['C#', '.NET 9', 'ASP.NET Core', 'EF Core', 'SQLite', 'xUnit'],
     category: 'Backend Development',
     featured: false,
-    githubUrl: 'https://github.com/stephenjacobsio/CafeLatte',
+    githubUrl: 'https://github.com/stephenjacobsio/caffe-latte',
     imageUrl: '',
   },
 ];
