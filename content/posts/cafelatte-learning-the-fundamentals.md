@@ -47,4 +47,4 @@ I'm treating CafeLatte as a learning platform rather than a production-ready pro
 
 My aim is to understand the code well enough to explain why each design choice exists, not simply to get an application running. CafeLatte is a starting point for that ongoing practice.
 
-The source code is available on [GitHub](https://github.com/stephenjacobsio/CafeLatte).
+The source code is available on [GitHub](https://github.com/stephenjacobsio/caffe-latte).
