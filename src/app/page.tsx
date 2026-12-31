@@ -4,7 +4,7 @@ import HeroSection from "@/components/sections/Hero";
 import PageTransition from "@/components/ui/PageTransition";
 
 export default async function Home() {
-  const featuredProjects = await getFeaturedProjects(2);
+  const featuredProjects = await getFeaturedProjects(3);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-300">

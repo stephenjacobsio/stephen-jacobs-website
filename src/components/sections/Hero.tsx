@@ -35,10 +35,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="space-y-3">
             <h1 className="text-4xl sm:text-5xl font-mono font-bold text-gradient gradient-cyan-blue pb-1">Stephen Jacobs</h1>
             <p className="text-xl font-mono text-gray-700 dark:text-gray-300">
-              Software Engineer &amp; Engineering Leader
+              Software Engineer | .NET &amp; API Integrations
             </p>
             <p className="font-sans text-base leading-relaxed max-w-3xl text-gray-700 dark:text-gray-300">
-              Over a decade of experience building software, integrating systems, and leading engineering teams.
+              Over a decade of experience building reliable software, integrating systems, and delivering cloud-based applications.
               My background spans C#, .NET, REST APIs, SQL, full-stack applications, and cloud infrastructure.
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-400">Stevenson Ranch, CA</p>
@@ -60,8 +60,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             ))}
           </div>
 
-          <Resume />
-
           {/* Featured Projects */}
           <section className="pt-2">
             <SectionHeader
@@ -69,14 +67,16 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               icon={Terminal}
               action={{ label: "View all projects", href: "/projects" }}
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredProjects.map((project) => (
                 <Suspense key={project.id} fallback={<Skeleton className="h-64 w-full rounded-lg" />}>
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} minimal />
                 </Suspense>
               ))}
             </div>
           </section>
+
+          <Resume />
         </div>
       </TerminalWindow>
     </section>

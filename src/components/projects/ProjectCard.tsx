@@ -1,8 +1,6 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { ExternalLink, Github } from "lucide-react";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import type { Project } from "@/types";
@@ -16,17 +14,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
   const { title, description, longDescription, technologies, imageUrl, githubUrl, demoUrl } = project;
 
   return (
-    <Card className={`h-full flex flex-col ${minimal ? "h-auto" : ""}`}>
+    <Card className={`h-full flex flex-col`}>
       {imageUrl && (
-        <div className="relative w-full h-48 overflow-hidden rounded-t-lg">
+        <div className="relative w-full aspect-[3/2] overflow-hidden rounded-t-lg bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
           <Image
             src={imageUrl}
-            alt={title}
+            alt={`Screenshot of ${title}`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            loading={minimal ? "lazy" : "eager"}
-            priority={!minimal}
-            className="object-cover transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+            className="object-contain"
           />
         </div>
       )}
@@ -38,7 +35,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
       </CardHeader>
       
       <CardContent className="flex-grow">
-        <p className="text-gray-700 dark:text-gray-300 mb-4 line-clamp-3">
+        <p className="text-gray-700 dark:text-gray-300 mb-4">
           {minimal ? description : longDescription || description}
         </p>
         
@@ -51,7 +48,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
         </div>
       </CardContent>
       
-      <CardFooter className="flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <CardFooter className="flex flex-wrap gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
         {githubUrl && (
           <Button 
             href={githubUrl}
