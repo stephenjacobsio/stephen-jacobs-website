@@ -10,19 +10,19 @@ export default function Resume() {
         <SectionHeader title="Professional Experience" icon={Briefcase} />
         <div className="divide-y divide-gray-200 dark:divide-gray-700">
           {workExperience.map((job) => (
-            <article key={job.company + job.title} className="py-5 first:pt-0 last:pb-0">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-sans text-lg font-semibold text-gray-900 dark:text-gray-100">
+            <article key={job.company + job.title} className="py-5 sm:py-6 first:pt-0 last:pb-0">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <h3 className="font-sans text-lg leading-snug font-semibold text-gray-900 dark:text-gray-100">
                   {job.title}
                 </h3>
-                <p className="text-xs text-gray-600 dark:text-gray-400 sm:text-right shrink-0">
+                <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 sm:text-right sm:shrink-0">
                   {job.period}
                 </p>
               </div>
-              <p className="text-sm font-medium text-cyan-700 dark:text-cyan-400 mt-1">
+              <p className="text-base font-medium leading-relaxed text-cyan-700 dark:text-cyan-400 mt-1">
                 {job.company}
               </p>
-              <ul className="mt-3 space-y-1 list-disc pl-5 font-sans text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+              <ul className="mt-3 space-y-2 list-disc pl-5 font-sans text-base leading-relaxed text-gray-700 dark:text-gray-300">
                 {job.description.map((line) => <li key={line}>{line}</li>)}
               </ul>
             </article>

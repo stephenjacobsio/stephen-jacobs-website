@@ -3,6 +3,7 @@ import React from "react";
 import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 import PageLayout from "@/components/layout/PageLayout";
 import SectionHeader from "@/components/ui/SectionHeader";
+import CopyEmailButton from "@/components/ui/CopyEmailButton";
 
 /**
  * ContactPage Component - Displays contact information and social links.
@@ -43,13 +44,13 @@ export default function ContactPage() {
 
   return (
     <PageLayout title="Contact" path="~/stephen/contact">
-      <div className="space-y-16">
+      <div className="space-y-10 sm:space-y-16">
         {/* Introduction */}
         <section className="text-center space-y-6">
-          <h1 className="text-4xl md:text-5xl font-mono text-cyan-400">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl leading-tight font-mono text-cyan-700 dark:text-cyan-400">
             Let's Connect
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             I’m always happy to discuss new opportunities, collaborate on
             interesting projects, or answer any questions you may have. Feel
             free to reach out through any of the channels below.
@@ -59,30 +60,31 @@ export default function ContactPage() {
         {/* Contact Information */}
         <section>
           <SectionHeader title="Contact Details" icon={Mail} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {contactDetails.map(({ icon: Icon, title, content, href }) => (
               <div
                 key={title}
-                className="p-6 rounded-lg border transition-transform duration-300 
+                className="min-w-0 p-4 sm:p-6 rounded-lg border transition-transform duration-300
                           bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700 
                           hover:shadow-lg hover:-translate-y-1"
               >
-                <div className="flex items-center space-x-4 mb-4">
-                  <Icon size={28} className="text-cyan-400" />
-                  <h2 className="text-2xl font-mono text-gray-800 dark:text-gray-100">
+                <div className="flex items-center gap-3 mb-3">
+                  <Icon size={28} className="shrink-0 text-cyan-600 dark:text-cyan-400" />
+                  <h2 className="text-xl sm:text-2xl leading-snug font-mono text-gray-800 dark:text-gray-100">
                     {title}
                   </h2>
                 </div>
                 {href ? (
                   <a
                     href={href}
-                    className="break-all text-gray-600 dark:text-gray-300 hover:text-cyan-400 transition-colors"
+                    className="[overflow-wrap:anywhere] text-gray-700 dark:text-gray-300 hover:text-cyan-400 transition-colors"
                   >
                     {content}
                   </a>
                 ) : (
                   <p className="text-gray-600 dark:text-gray-300">{content}</p>
                 )}
+                {title === "Email" && <div className="mt-3"><CopyEmailButton email={contact.email} /></div>}
               </div>
             ))}
           </div>
@@ -91,7 +93,7 @@ export default function ContactPage() {
         {/* Social Links */}
         <section>
           <SectionHeader title="Find Me Online" icon={MapPin} />
-          <div className="flex justify-center space-x-8">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
             {socialLinks.map(({ icon: Icon, label, href }) => (
               <a
                 key={label}
@@ -103,7 +105,7 @@ export default function ContactPage() {
                 aria-label={label}
               >
                 <Icon size={28} />
-                <span className="font-mono text-lg">{label}</span>
+                <span className="font-sans text-base sm:text-lg">{label}</span>
               </a>
             ))}
           </div>

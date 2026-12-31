@@ -20,20 +20,20 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
     >
       {/* Terminal header */}
       <div
-        className={`flex items-center justify-between px-4 py-3 border-b 
+        className={`flex min-w-0 items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b
           bg-gray-100 border-gray-200 dark:bg-gray-900 dark:border-gray-700`}
       >
         {/* Traffic light buttons and path */}
-        <div className="flex items-center space-x-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Traffic light buttons */}
-          <div className="flex space-x-2" aria-hidden="true">
-            <div className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors duration-200"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-600 transition-colors duration-200"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500 hover:bg-green-600 transition-colors duration-200"></div>
+          <div className="flex shrink-0 gap-1.5 sm:gap-2" aria-hidden="true">
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors duration-200"></div>
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500 hover:bg-yellow-600 transition-colors duration-200"></div>
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500 hover:bg-green-600 transition-colors duration-200"></div>
           </div>
           {/* Current path */}
           <div
-            className="font-mono text-sm pl-3 border-l text-gray-600 border-gray-300 dark:text-gray-400 dark:border-gray-700"
+            className="font-mono text-xs sm:text-sm min-w-0 break-words pl-2 sm:pl-3 border-l text-gray-600 border-gray-300 dark:text-gray-400 dark:border-gray-700"
             aria-label="Terminal path"
           >
             {path}
@@ -43,7 +43,7 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
         {/* Terminal title */}
         {title && (
           <div
-            className="font-mono text-sm text-gray-600 dark:text-gray-400"
+            className="hidden sm:block shrink-0 font-mono text-sm text-gray-600 dark:text-gray-400"
             aria-label="Terminal title"
           >
             {title}
@@ -52,7 +52,7 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
       </div>
 
       {/* Terminal content */}
-      <div className="p-5 md:p-6 font-mono text-gray-800 dark:text-gray-200">
+      <div className="min-w-0 p-3 sm:p-5 md:p-6 font-mono text-gray-800 dark:text-gray-200">
         {children}
       </div>
     </div>

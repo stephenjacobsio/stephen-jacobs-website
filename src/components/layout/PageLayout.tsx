@@ -21,9 +21,9 @@ const PageLayout: React.FC<PageLayoutProps> = ({
       <Header />
 
       {/* Main Content */}
-      <main className="py-12">
+      <main className="py-6 sm:py-12">
         <div
-          className={`mx-auto px-4 ${
+          className={`mx-auto px-3 sm:px-4 ${
             fullWidth ? "max-w-7xl" : "max-w-5xl"
           }`}
         >

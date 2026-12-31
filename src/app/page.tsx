@@ -11,7 +11,7 @@ export default async function Home() {
       {/* Header */}
       <Header />
 
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-3 sm:px-4 py-6 sm:py-12">
         {/* Hero Section */}
         <PageTransition>
           <HeroSection
