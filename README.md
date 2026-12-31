@@ -13,24 +13,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Write a blog post
-
-Add a UTF-8 Markdown file in `content/posts/`. Its filename becomes its URL slug, for example `hello-world.md` becomes `/blog/hello-world/`. Use this frontmatter:
-
-```markdown
----
-title: "Hello world"
-date: "2026-12-21"
-excerpt: "A short description of the post."
-category: "Development"
-tags: ["TypeScript", "Next.js"]
-featured: false
----
-
-Write your post here using Markdown.
-```
-
-The date should be quoted in YYYY-MM-DD format. Posts are loaded, sorted, and rendered during the Next.js build. The three existing post summaries were migrated without inventing full articles; replace the "Full article coming soon" text when writing them.
+## Update portfolio content
 
 Projects, technologies, education, work history and certifications are ordinary TypeScript data in `src/data/`.
 
@@ -41,7 +24,7 @@ npm run typecheck
 npm run build
 ```
 
-The build writes the complete static site to `out/`, including individual blog-post pages. Preview it locally with a static server (e.g. `npx serve out`), or publish `out/` to any static host. For Netlify, the build command is `npm run build` and publish directory is `out`. A new post or content change simply needs a rebuild.
+The build writes the complete static site to `out/`. Preview it locally with a static server (e.g. `npx serve out`), or publish `out/` to any static host. For Netlify, the build command is `npm run build` and publish directory is `out`. A content change simply needs a rebuild.
 
 GitHub Actions type-checks and builds every pull request. A successful build on `main` publishes the static `out/` folder to Netlify; pull requests never deploy. You can also run the workflow manually from `main` to retry a deployment.
 

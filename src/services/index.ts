@@ -1,4 +1,3 @@
-export * from "./blogService";
 export * from "./projectService";
 export * from "./technologyService";
 export * from "./educationService";

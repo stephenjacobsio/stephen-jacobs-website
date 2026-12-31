@@ -13,21 +13,6 @@ export interface Project {
   lastUpdated?: string;
 }
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  date: string;
-  excerpt: string;
-  content?: string;
-  tags: string[];
-  category: string;
-  featured?: boolean;
-  slug: string;
-  readTime?: string;
-  imageUrl?: string;
-  lastUpdated?: string;
-}
-
 export interface Technology {
   id?: string;
   name: string;
