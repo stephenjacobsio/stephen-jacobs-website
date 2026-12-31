@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
 
   return (
     <PageLayout title="Projects" path="~/stephen/projects">
-      <div className="space-y-12">
+      <div className="space-y-8 sm:space-y-12">
         {/* Categories */}
         <section>
           <SectionHeader title="Project Categories" icon={LayoutGrid} />
@@ -59,7 +59,7 @@ export default async function ProjectsPage() {
         {/* Featured Projects */}
         <section>
           <SectionHeader title="Projects" icon={Terminal} />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

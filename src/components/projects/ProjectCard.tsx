@@ -14,7 +14,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
   const { title, description, longDescription, technologies, imageUrl, githubUrl, demoUrl } = project;
 
   return (
-    <Card className={`h-full flex flex-col`}>
+    <Card padding="none" className="h-full min-w-0 flex flex-col overflow-hidden">
       {imageUrl && (
         <div className="relative w-full aspect-[3/2] overflow-hidden rounded-t-lg bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
           <Image
@@ -29,17 +29,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
       )}
       
       <CardHeader>
-        <CardTitle className="font-mono text-lg font-semibold text-gray-900 group-hover:text-cyan-600 dark:text-gray-100 dark:group-hover:text-cyan-400 transition-all">
+        <CardTitle className="font-mono text-lg leading-snug font-semibold text-gray-900 group-hover:text-cyan-600 dark:text-gray-100 dark:group-hover:text-cyan-400 transition-all">
           {title}
         </CardTitle>
       </CardHeader>
       
       <CardContent className="flex-grow">
-        <p className="text-gray-700 dark:text-gray-300 mb-4">
+        <p className="font-sans text-base leading-relaxed text-gray-700 dark:text-gray-300 mb-4 [overflow-wrap:anywhere]">
           {minimal ? description : longDescription || description}
         </p>
         
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2">
           {technologies.map((tech) => (
             <Badge key={tech} variant="secondary">
               {tech}
@@ -48,12 +48,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
         </div>
       </CardContent>
       
-      <CardFooter className="flex flex-wrap gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <CardFooter className="flex-wrap gap-2 sm:gap-3 border-t border-gray-200 dark:border-gray-700">
         {githubUrl && (
           <Button 
             href={githubUrl}
             variant="outline"
-            size="sm"
+            size="md"
+            className="min-h-11 flex-1 sm:flex-none whitespace-nowrap"
             leftIconName="Github"
             isExternal
           >
@@ -65,7 +66,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, minimal = false }) =
           <Button 
             href={demoUrl}
             variant="primary"
-            size="sm"
+            size="md"
+            className="min-h-11 flex-1 sm:flex-none whitespace-nowrap"
             leftIconName="ExternalLink"
             isExternal
           >
