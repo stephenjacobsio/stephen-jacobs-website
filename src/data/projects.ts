@@ -11,7 +11,8 @@ export const projects: Project[] = [
     category: 'Full-Stack Development',
     featured: true,
     githubUrl: 'https://github.com/stephenjacobsio/task-tie',
-    imageUrl: '',
+    demoUrl: 'https://task-tie-demo.onrender.com/',
+    imageUrl: '/projects/task-tie.jpg',
   },
   {
     id: 'project-endpoint',
@@ -23,7 +24,8 @@ export const projects: Project[] = [
     category: 'Developer Tools',
     featured: true,
     githubUrl: 'https://github.com/stephenjacobsio/endpoint',
-    imageUrl: '',
+    demoUrl: 'https://endpoint-demo.onrender.com/',
+    imageUrl: '/projects/endpoint.jpg',
   },
   {
     id: 'project-2',
@@ -33,9 +35,10 @@ export const projects: Project[] = [
       'A Google News-inspired reader built with React, Vite, and Express. It aggregates publisher RSS feeds, supports topic and publisher filters, bookmarks and reading history, and displays a seven-day weather forecast.',
     technologies: ['React', 'Vite', 'Node.js', 'Express', 'RSS', 'Open-Meteo'],
     category: 'Full-Stack Development',
-    featured: false,
+    featured: true,
     githubUrl: 'https://github.com/stephenjacobsio/grapevine-news',
-    imageUrl: '',
+    demoUrl: 'https://grapevine-news.onrender.com/',
+    imageUrl: '/projects/grapevine-news.jpg',
   },
   {
     id: 'project-cafelatte',
