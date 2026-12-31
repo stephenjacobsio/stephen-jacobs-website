@@ -1,13 +1,10 @@
-import { getFeaturedPosts, getFeaturedProjects } from "@/utils";
+import { getFeaturedProjects } from "@/utils";
 import Header from "@/components/layout/Header";
 import HeroSection from "@/components/sections/Hero";
 import PageTransition from "@/components/ui/PageTransition";
 
 export default async function Home() {
-  const [featuredPosts, featuredProjects] = await Promise.all([
-    getFeaturedPosts(2),
-    getFeaturedProjects(2),
-  ]);
+  const featuredProjects = await getFeaturedProjects(2);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
@@ -18,7 +15,6 @@ export default async function Home() {
         {/* Hero Section */}
         <PageTransition>
           <HeroSection
-            featuredPosts={featuredPosts}
             featuredProjects={featuredProjects}
           />
         </PageTransition>

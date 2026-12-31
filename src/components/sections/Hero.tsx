@@ -2,17 +2,13 @@ import { contact } from "@/data/contact";
 import React, { Suspense } from "react";
 import { Terminal, Github, Linkedin, Mail } from "lucide-react";
 import dynamic from "next/dynamic";
-import type { Project, BlogPost } from "@/types";
+import type { Project } from "@/types";
 import TerminalWindow from "@/components/ui/TerminalWindow";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Skeleton } from "@/components/ui/Skeleton";
 import Resume from "@/components/sections/Resume";
 
 // Dynamically import heavy components
-const BlogCard = dynamic(() => import("@/components/blog/BlogCard"), {
-  loading: () => <Skeleton className="h-64 w-full rounded-lg" />,
-  ssr: true
-});
 
 const ProjectCard = dynamic(() => import("@/components/projects/ProjectCard"), {
   loading: () => <Skeleton className="h-64 w-full rounded-lg" />,
@@ -21,12 +17,10 @@ const ProjectCard = dynamic(() => import("@/components/projects/ProjectCard"), {
 
 interface HeroSectionProps {
   featuredProjects: Project[];
-  featuredPosts: BlogPost[];
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   featuredProjects,
-  featuredPosts,
 }) => {
   const socialLinks = [
     { icon: Github, label: "GitHub", href: contact.github },
@@ -83,23 +77,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               ))}
             </div>
           </section>
-
-          {/* Latest Blog Posts */}
-          <section className="pt-2">
-            <SectionHeader
-              title="Latest Posts"
-              icon={Terminal}
-              action={{ label: "View all posts", href: "/blog" }}
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {featuredPosts.map((post) => (
-                <Suspense key={post.id} fallback={<Skeleton className="h-64 w-full rounded-lg" />}>
-                  <BlogCard post={post} />
-                </Suspense>
-              ))}
-            </div>
-          </section>
-
         </div>
       </TerminalWindow>
     </section>

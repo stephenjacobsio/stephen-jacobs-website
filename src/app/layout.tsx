@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: '%s | Stephen Jacobs',
     default: 'Stephen Jacobs | Full-stack Developer',
   },
-  description: 'Personal portfolio and blog of Stephen Jacobs, a full-stack developer passionate about building elegant solutions.',
+  description: 'Personal portfolio of Stephen Jacobs, a full-stack developer passionate about building elegant solutions.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

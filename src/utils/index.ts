@@ -1,11 +1,5 @@
 import { format, parseISO } from "date-fns";
-import type { BlogPost, Project, Technology } from "@/types";
-import { 
-  getBlogPosts as fetchBlogPosts,
-  getFeaturedPosts as fetchFeaturedPosts,
-  getPostBySlug as fetchPostBySlug,
-  groupPostsByDate as fetchGroupPostsByDate
-} from "@/services/blogService";
+import type { Project, Technology } from "@/types";
 import {
   getProjects,
   getFeaturedProjects as fetchFeaturedProjects,
@@ -15,71 +9,6 @@ import {
   getRelatedProjects as fetchRelatedProjects
 } from "@/services/projectService";
 import { getTechnologies as fetchTechnologies } from "@/services/technologyService";
-
-/* --------------------------------------
-   Utility Helpers
----------------------------------------- */
-
-/**
- * Sorts a list of blog posts by date in descending order.
- * @param posts - The list of blog posts to sort.
- * @returns A sorted array of blog posts.
- */
-const sortByDate = (posts: BlogPost[] = []): BlogPost[] =>
-  posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-/**
- * Filters and limits items based on a predicate.
- * @param items - The list of items.
- * @param predicate - A filter condition.
- * @param limit - Optional limit on the number of results.
- * @returns A filtered and limited array.
- */
-const filterAndLimit = <T>(
-  items: T[] = [],
-  predicate: (item: T) => boolean,
-  limit?: number
-): T[] => items.filter(predicate).slice(0, limit);
-
-/* --------------------------------------
-   Blog Utilities
----------------------------------------- */
-
-/**
- * Retrieves all blog posts sorted by date.
- * @returns A sorted array of blog posts.
- */
-export const getBlogPosts = async (): Promise<BlogPost[]> => {
-  const posts = await fetchBlogPosts();
-  return sortByDate(posts);
-};
-
-/**
- * Retrieves featured blog posts.
- * @param limit - Optional limit on the number of posts.
- * @returns A filtered list of featured blog posts.
- */
-export const getFeaturedPosts = async (limit?: number): Promise<BlogPost[]> => {
-  const posts = await fetchFeaturedPosts(limit);
-  return sortByDate(posts);
-};
-
-/**
- * Finds a blog post by its slug.
- * @param slug - The slug to search for.
- * @returns The matching blog post, or undefined.
- */
-export const getPostBySlug = async (slug: string): Promise<BlogPost | undefined> => {
-  return fetchPostBySlug(slug);
-};
-
-/**
- * Groups blog posts by year and month.
- * @returns A nested object grouping posts by year and month.
- */
-export const groupPostsByDate = async (): Promise<Record<number, Record<string, BlogPost[]>>> => {
-  return fetchGroupPostsByDate();
-};
 
 /* --------------------------------------
    Project Utilities

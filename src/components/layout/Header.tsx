@@ -32,7 +32,6 @@ const Header: React.FC = () => {
 
   const menuItems = [
     { href: "/about", label: "About", icon: Folder },
-    { href: "/blog", label: "Blog", icon: Folder },
     { href: "/projects", label: "Projects", icon: Folder },
     { href: "/contact", label: "Contact", icon: Mail },
   ];
